@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }}{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Embrace Your Beauty, Enhance Your Glow With Glam Nation</h1>
+        <p class="hero-subtitle">Découvrez nos produits cosmétiques de haute qualité pour une peau éclatante et un maquillage parfait !</p>
+        <a href="{{ path('produits') }}" class="btn btn-primary">Voir nos produits</a>
+    </section>
+
+    <section class="featured-products">
+        <h1 class="section-title">Nos Produits <span>Populaires</span></h1>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="{{ asset('images/Crème-hydratante.png') }}" alt="Crème hydratante" class="product-image">
+                <div class="product-info">
+                    <h3>Crème Hydratante</h3>
+                    <p>LIRENE C+D Crème Hydratante en Profondeur - Peaux Sèches et Sensibles 50ML</p>
+                    <p class="price">38.00 TND</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="{{ asset('images/Sérum-visage.png') }}" alt="Sérum Visage" class="product-image">
+                <div class="product-info">
+                    <h3>Sérum Visage</h3>
+                    <p>LA ROCHE POSAY Effaclar Serum Visage Anti Imperfections 30ml</p>
+                    <p class="price">142.700 TND</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="{{ asset('images/masque-visage.png') }}" alt="Masque Visage" class="product-image">
+                <div class="product-info">
+                    <h3>Masque Visage</h3>
+                    <p>ECO SECRET Masque Visage Extraits Naturels de Miel Hydratant 20ml</p>
+                    <p class="price">10.99 TND</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="notre-histoire">
+        <h2 class="section-title">NOTRE <span>HISTOIRE</span></h2>
+        <div class="notre-histoire-container">
+            <img src="{{ asset('images/notre-histoire.png') }}" alt="Notre histoire">
+        </div>
+        <p>
+            Chez Glam Nation, nous croyons que chaque individu mérite de se sentir exceptionnel.
+            Chaque formule est soigneusement élaborée pour offrir des résultats visibles...
+        </p>
+    </section>
+
+    <section id="nos-engagements">
+        <h2 class="section-title">NOS <span>VALEURS</span></h2>
+        <div class="nos-engagements-container">
+            <div class="engagement">
+                <img src="{{ asset('images/Professionnalisme.png') }}" alt="Valeur 1">
+                <p>Professionnalisme</p>
+            </div>
+            <div class="engagement">
+                <img src="{{ asset('images/engagement.png') }}" alt="Valeur 2">
+                <p>Engagement</p>
+            </div>
+            <div class="engagement">
+                <img src="{{ asset('images/technologie.png') }}" alt="Valeur 3">
+                <p>Innovation</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact <span>info</span></h2>
+        <div class="contact-items">
+            <div class="contact-item">
+                <img src="https://img.icons8.com/bubbles/100/000000/phone.png" />
+                <p>+216 93 000 011</p>
+            </div>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/bubbles/100/000000/new-post.png" />
+                <p>missou@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/bubbles/100/000000/map-marker.png" />
+                <p>La Goulette, Ariana</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

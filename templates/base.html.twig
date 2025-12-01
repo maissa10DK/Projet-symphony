@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Glam Nation{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+<!-- Header commun -->
+<header style="padding:15px; background:#f5f5f5; display:flex; align-items:center;">
+    <a href="{{ path('home') }}" class="logo" style="font-size:1.8rem; font-weight:bold; color:#cb82b7; text-decoration:none;">
+        Glam Nation
+    </a>
+</header>
+
+<!-- Contenu spécifique à chaque page -->
+{% block body %}{% endblock %}
+
+<!-- Footer commun -->
+<footer style="padding:20px; text-align:center; background:#f5f5f5;">
+    <p>&copy; 2025 Glam Nation</p>
+</footer>
+
+<script src="{{ asset('js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.nom }}{% endblock %}
+
+{% block body %}
+<main style="max-width:800px; margin:40px auto; padding:0 15px;">
+    <a href="{{ path('produits') }}" class="btn-retour">&#8592; Retour aux produits</a>
+
+    <h2 style="color:#cb82b7; text-align:center; margin-bottom:20px;">{{ produit.nom }}</h2>
+    <img src="{{ asset('images/' ~ produit.image) }}" alt="{{ produit.nom }}" class="product-image" style="display:block; max-width:400px; width:100%; margin:0 auto 30px; border-radius:8px; box-shadow:0 4px 12px rgba(203,130,183,0.3); object-fit:contain;">
+
+    <p class="description" style="font-size:1.1rem; line-height:1.5; color:#333; margin-bottom:20px;">{{ produit.description }}</p>
+
+    {% if produit.descDetaill %}
+    <p class="detailed-description" style="font-size:1.1rem; line-height:1.5; color:#333; margin-bottom:20px;">{{ produit.descdetaill }}</p>
+    {% endif %}
+
+    <p class="price" style="font-weight:bold; font-size:1.4rem; color:#cb82b7; text-align:center; margin-bottom:30px;">{{ produit.prix }} TND</p>
+
+    {% if app.user %}
+    <form method="post" action="{{ path('panier_add') }}">
+        <label for="quantite">Quantité :</label>
+        <select name="quantite" id="quantite">
+            {% for i in 1..5 %}
+            <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="p_id" value="{{ produit.id }}">
+        <button type="submit" class="btn-primary">Ajouter au panier</button>
+    </form>
+    {% else %}
+    <p style="text-align:center;">
+        <a href="{{ path('app_login') }}" class="btn-primary">Connectez-vous pour ajouter au panier</a>
+    </p>
+    {% endif %}
+</main>
+{% endblock %}
