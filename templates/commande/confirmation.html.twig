@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande Confirmée{% endblock %}
+
+{% block body %}
+<h1>Merci !</h1>
+<p>Votre commande a été passée avec succès.</p>
+<a href="{{ path('produits') }}">Retour aux produits</a>
+{% endblock %}
